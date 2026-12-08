@@ -1,0 +1,39 @@
+<Window x:Class="PencereCarki.WheelWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Pencere Çarkı"
+        WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True"
+        Background="Black" FontFamily="Segoe UI" UseLayoutRounding="True">
+    <Grid ClipToBounds="True">
+        <!-- Açılış anındaki ekran görüntüsü, bulanıklaştırılmış -->
+        <Image x:Name="Backdrop" Stretch="Fill" Margin="-60">
+            <Image.Effect>
+                <BlurEffect Radius="30" KernelType="Gaussian" RenderingBias="Performance"/>
+            </Image.Effect>
+        </Image>
+
+        <Grid x:Name="Layer" Opacity="0">
+            <Rectangle Fill="#B8060910"/>
+            <Rectangle>
+                <Rectangle.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#2A00E5FF" Offset="0"/>
+                        <GradientStop Color="#127C4DFF" Offset="0.35"/>
+                        <GradientStop Color="#00000000" Offset="0.75"/>
+                    </RadialGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+
+            <Canvas x:Name="Wheel" Width="760" Height="760"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                    RenderTransformOrigin="0.5,0.5">
+                <Canvas.RenderTransform>
+                    <ScaleTransform x:Name="WheelScale" ScaleX="1" ScaleY="1"/>
+                </Canvas.RenderTransform>
+            </Canvas>
+
+            <TextBlock x:Name="Hint" VerticalAlignment="Bottom" HorizontalAlignment="Center"
+                       Margin="0,0,0,48" Foreground="#99FFFFFF" FontSize="14"/>
+        </Grid>
+    </Grid>
+</Window>
