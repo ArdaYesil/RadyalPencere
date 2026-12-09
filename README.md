@@ -4,8 +4,6 @@ Windows'un klasik Alt+Tab ekranının yerine, açık pencereleri ekranın ortas�
 
 Alt+Tab'e bastığında arka plan bulanıklaşır, açık pencereler simgeleriyle bir halka üzerinde dizilir. Fareyi istediğin pencerenin yönüne çevirip Alt'ı bırakınca o pencereye geçersin. Ortadaki göbekte seçili pencerenin **canlı önizlemesi** görünür.
 
-![Pencere Çarkı kullanımda](docs/demo.gif)
-
 ![Pencere Çarkı ekran görüntüsü](docs/ekran-goruntusu.png)
 
 > Uygulama yalnızca **açıkken** çalışır. Sistem tepsisinden kapattığın anda Windows'un normal Alt+Tab'i geri gelir.
@@ -23,6 +21,8 @@ Alt+Tab'e bastığında arka plan bulanıklaşır, açık pencereler simgeleriyl
 - **Sistem tepsisi simgesi:** Çarkı açmak ya da uygulamadan çıkmak için.
 
 ## Kullanım
+
+![Pencere Çarkı kullanımda: Alt+Tab ile açılır, fareyle seçilir, Alt bırakılınca geçilir](docs/demo.gif)
 
 | İşlem | Nasıl |
 |---|---|
