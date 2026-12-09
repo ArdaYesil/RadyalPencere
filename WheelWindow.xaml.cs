@@ -70,22 +70,61 @@ public partial class WheelWindow : Window
 
     public bool IsOpen => _isOpen;
 
+    private bool _preparing;
+    private IntPtr _restoreOnCancel;
+
     /// <summary>Alt+Tab: kapalıysa açar, açıksa sonraki (Shift ile önceki) dilime geçer.</summary>
-    public void OnAltTab(bool back)
+    public async void OnAltTab(bool back)
     {
-        if (!_isOpen) Open(holdMode: true);
-        else Step(back ? -1 : 1);
+        if (_isOpen) { Step(back ? -1 : 1); return; }
+        if (_preparing) return;
+
+        // Oyunlar fareyi kendi penceresine kilitler (ClipCursor); kilidi kaldır ki çarkta fare çalışsın.
+        Native.ClipCursor(IntPtr.Zero);
+
+        var fg = Native.GetForegroundWindow();
+        if (fg == IntPtr.Zero || fg == _hwnd || !Native.IsExclusiveFullscreen())
+        {
+            Open(holdMode: true);
+            return;
+        }
+
+        // Özel tam ekran: oyun ekranı doğrudan sürdüğü için çark üstüne çizilemez.
+        // Normal Alt+Tab'in yaptığı gibi oyunu küçült, masaüstü geri gelince çarkı aç.
+        _preparing = true;
+        try
+        {
+            var list = WindowLister.List(_hwnd); // küçültmeden önceki sıra: [0] oyun, [1] önceki pencere
+            Native.ShowWindowAsync(fg, Native.SW_MINIMIZE);
+
+            var started = DateTime.Now;
+            while ((DateTime.Now - started).TotalMilliseconds < 1500 && !Native.IsIconic(fg))
+                await System.Threading.Tasks.Task.Delay(30);
+            await System.Threading.Tasks.Task.Delay(150); // ekran modu değişimi otursun
+
+            if (!Native.KeyDown(Native.VK_MENU))
+            {
+                // Alt bu arada bırakıldı (hızlı Alt+Tab): doğrudan önceki pencereye geç.
+                var target = list.Count > 1 ? list[1] : list.Count > 0 ? list[0] : null;
+                if (target != null) WindowLister.Activate(target.Handle);
+                return;
+            }
+
+            Open(holdMode: true, prebuilt: list, restoreOnCancel: fg);
+        }
+        finally { _preparing = false; }
     }
 
-    public void Open(bool holdMode)
+    public void Open(bool holdMode, List<WinInfo>? prebuilt = null, IntPtr restoreOnCancel = default)
     {
         if (_isOpen) return;
+        _restoreOnCancel = restoreOnCancel;
 
         Native.GetCursorPos(out var cur);
         var mon = Native.MonitorAt(cur);
 
         Backdrop.Source = Capture(mon);
-        _all = WindowLister.List(_hwnd);
+        _all = prebuilt ?? WindowLister.List(_hwnd);
         _page = 0;
         _sel = -1;
         _hold = holdMode;
@@ -127,6 +166,8 @@ public partial class WheelWindow : Window
         var target = Current(_sel);
         _closing = true;
         if (target != null) WindowLister.Activate(target.Handle);
+        else if (_restoreOnCancel != IntPtr.Zero) WindowLister.Activate(_restoreOnCancel);
+        _restoreOnCancel = IntPtr.Zero;
         Finish();
     }
 
@@ -134,7 +175,11 @@ public partial class WheelWindow : Window
     {
         if (!_isOpen) return;
         _closing = true;
+        var restore = _restoreOnCancel;
+        _restoreOnCancel = IntPtr.Zero;
         Finish();
+        // Çark tam ekran bir oyun küçültülerek açıldıysa, iptalde oyuna geri dön.
+        if (restore != IntPtr.Zero) WindowLister.Activate(restore);
     }
 
     private void Finish()
@@ -154,6 +199,8 @@ public partial class WheelWindow : Window
 
     private void Tick()
     {
+        // Pencereli/kenarlıksız tam ekran oyunlar fareyi sürekli yeniden kilitleyebilir.
+        Native.ClipCursor(IntPtr.Zero);
         UpdateSelectionFromMouse();
 
         // Alt bırakıldı: seçili pencereye geç.

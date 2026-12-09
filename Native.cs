@@ -106,6 +106,19 @@ internal static class Native
     [DllImport("dwmapi.dll")] public static extern int DwmUpdateThumbnailProperties(IntPtr thumb, ref DWM_THUMBNAIL_PROPERTIES props);
     [DllImport("dwmapi.dll")] public static extern int DwmQueryThumbnailSourceSize(IntPtr thumb, out SIZE size);
 
+    // ── Tam ekran desteği ──
+    public const int SW_MINIMIZE = 6;
+    [DllImport("user32.dll")] public static extern bool ShowWindowAsync(IntPtr hWnd, int cmd);
+    [DllImport("user32.dll")] public static extern bool ClipCursor(IntPtr rect);
+    [DllImport("shell32.dll")] private static extern int SHQueryUserNotificationState(out int state);
+
+    /// <summary>
+    /// Öndeki uygulama "özel tam ekran" (DirectX exclusive) modunda mı?
+    /// Bu modda ekranı oyun doğrudan sürer; hiçbir pencere, en üstte olsa bile, üstüne çizilemez.
+    /// </summary>
+    public static bool IsExclusiveFullscreen()
+        => SHQueryUserNotificationState(out int s) == 0 && s == 3; // QUNS_RUNNING_D3D_FULL_SCREEN
+
     public const uint WM_CLOSE = 0x0010;
     [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr hWnd, uint msg, IntPtr w, IntPtr l);
     [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();

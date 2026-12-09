@@ -62,10 +62,15 @@ dotnet build -c Release
 | `Native.cs` | Windows API çağrıları. Ayrıca Windows'un "öne getirme kilidi"ni aşarak seçilen pencereyi güvenilir biçimde öne getiren `ForceForeground` yardımcısı. |
 | `App.xaml.cs` | Tek kopya kontrolü, kancanın kurulması ve sistem tepsisi simgesi. |
 
-## Bilinen sınırlamalar
+## Tam ekran uygulamalar ve oyunlar
 
-- Yönetici olarak çalışan bir pencere öndeyken (örneğin Görev Yöneticisi) Windows bu uygulamanın tuşları yakalamasına izin vermez. O durumda normal Alt+Tab açılır. Bunu aşmak için uygulamayı yönetici olarak başlatabilirsin.
-- Tam ekran çalışan bazı oyunlar Alt+Tab'i kendileri yakaladığı için çark açılmayabilir.
+| Durum | Ne olur |
+|---|---|
+| **Kenarlıksız / pencereli tam ekran** | Çark doğrudan oyunun üstünde açılır. Oyunun fareyi pencereye kilitlemesi çark açıkken kaldırılır. |
+| **Özel tam ekran (DirectX exclusive)** | Bu modda hiçbir pencere oyunun üstüne çizilemez. Çark, normal Alt+Tab'in yaptığı gibi önce oyunu küçültür, masaüstü gelince açılır. Esc ile iptal edersen oyuna geri dönülür. Hızlı Alt+Tab doğrudan önceki pencereye geçer. |
+| **Yönetici olarak çalışan oyun/program** | Windows, normal yetkili bir uygulamanın bu pencerelerdeki tuşları görmesine izin vermez (UIPI), o yüzden normal Alt+Tab açılır. Çözüm: Tepsi simgesine sağ tıkla → **Yönetici olarak yeniden başlat**. |
+
+Not: Hile koruması (anti-cheat) olan bazı oyunlar klavye kancalarını engelleyebilir. Bu oyunlarda çark yönetici olarak çalışsa bile açılmayabilir.
 
 ## Teknolojiler
 
