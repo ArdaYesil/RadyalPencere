@@ -6,12 +6,7 @@ Alt+Tab'e bastığında arka plan bulanıklaşır, açık pencereler simgeleriyl
 
 ![Pencere Çarkı kullanımda](docs/demo.gif)
 
-<details>
-<summary>Ekran görüntüsü (tam boyut)</summary>
-
 ![Pencere Çarkı ekran görüntüsü](docs/ekran-goruntusu.png)
-
-</details>
 
 > Uygulama yalnızca **açıkken** çalışır. Sistem tepsisinden kapattığın anda Windows'un normal Alt+Tab'i geri gelir.
 
