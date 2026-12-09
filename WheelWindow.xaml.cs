@@ -46,6 +46,7 @@ public partial class WheelWindow : Window
         public Canvas Group = null!;
         public Path Shape = null!;
         public TextBlock Name = null!;
+        public TextBlock? Num;
         public TranslateTransform Shift = null!;
         public double Angle;
     }
@@ -403,6 +404,7 @@ public partial class WheelWindow : Window
             Canvas.SetLeft(num, C + nr * Math.Cos(center) - 10);
             Canvas.SetTop(num, C + nr * Math.Sin(center) - 8);
             s.Group.Children.Add(num);
+            s.Num = num;
         }
 
         _slices.Add(s);
@@ -436,6 +438,7 @@ public partial class WheelWindow : Window
             s.Shape.StrokeThickness = 2;
             s.Group.Effect = new DropShadowEffect { Color = Accent, BlurRadius = 34, ShadowDepth = 0, Opacity = 0.85 };
             s.Name.FontWeight = FontWeights.SemiBold;
+            if (s.Num != null) s.Num.Visibility = Visibility.Hidden; // yerine ✕ düğmesi gelir
             s.Name.Foreground = Brushes.White;
         }
         else
@@ -445,6 +448,7 @@ public partial class WheelWindow : Window
             s.Shape.StrokeThickness = 1;
             s.Group.Effect = null;
             s.Name.FontWeight = FontWeights.Normal;
+            if (s.Num != null) s.Num.Visibility = Visibility.Visible;
             s.Name.Foreground = new SolidColorBrush(Color.FromArgb(0xCC, 0xFF, 0xFF, 0xFF));
         }
 
@@ -495,7 +499,8 @@ public partial class WheelWindow : Window
         Wheel.Children.Remove(_closeBtn);
         if (_sel < 0 || _sel >= _slices.Count) return;
 
-        double r = ROut + PopOut + 24, a = _slices[_sel].Angle;
+        // Dilimin dış kenarının içinde, numaranın yerinde; çarkın dışına taşıp yazılarla çakışmaz.
+        double r = ROut - 20 + PopOut, a = _slices[_sel].Angle;
         Canvas.SetLeft(_closeBtn, C + r * Math.Cos(a) - 15);
         Canvas.SetTop(_closeBtn, C + r * Math.Sin(a) - 15);
         Wheel.Children.Add(_closeBtn);

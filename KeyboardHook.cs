@@ -55,19 +55,19 @@ internal sealed class KeyboardHook : IDisposable
         {
             var k = Marshal.PtrToStructure<KBDLLHOOKSTRUCT>(lParam);
             bool alt = (k.flags & LLKHF_ALTDOWN) != 0;
-            bool injected = (k.flags & LLKHF_INJECTED) != 0;
 
             int msg = wParam.ToInt32();
             bool down = msg == WM_SYSKEYDOWN || msg == WM_KEYDOWN;
 
-            if (k.vkCode == VK_TAB && alt && !injected)
+            // Yazılımla gönderilen tuşlar da (makro, uzak masaüstü, otomatik demo) kabul edilir.
+            if (k.vkCode == VK_TAB && alt)
             {
                 if (down) AltTab?.Invoke(Native.KeyDown(VK_SHIFT));
                 return new IntPtr(1); // Tab'i yut: Windows'un Alt+Tab ekranı açılmasın
             }
 
             // Çark açıkken Alt+Esc Windows'a gitmesin, çarkı kapatsın.
-            if (k.vkCode == VK_ESCAPE && !injected && IsWheelOpen?.Invoke() == true)
+            if (k.vkCode == VK_ESCAPE && IsWheelOpen?.Invoke() == true)
             {
                 if (down) Escape?.Invoke();
                 return new IntPtr(1);

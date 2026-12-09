@@ -64,6 +64,12 @@ internal static class WindowLister
                     ExeCache[path] = cached;
                 }
                 info.App = cached.name;
+                // Açıklaması olmayan exe'ler (ör. yeni Paint: "mspaint.exe") için başlığın son kısmını kullan.
+                if (info.App.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+                {
+                    int dash = info.Title.LastIndexOf(" - ", StringComparison.Ordinal);
+                    info.App = dash >= 0 ? info.Title[(dash + 3)..] : Path.GetFileNameWithoutExtension(info.App);
+                }
                 info.Icon = cached.icon;
             }
             else
