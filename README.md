@@ -15,7 +15,7 @@ Alt+Tab'e bastığında arka plan bulanıklaşır, açık pencereler simgeleriyl
 - **Fareyle seçim:** İmleç çarkın ortasına alınır, fareyi bir dilime doğru çevirmen yeterlidir.
 - **Klavyeyle seçim:** Tab / Shift+Tab, ok tuşları ve 1–9 ile hızlı seçim.
 - **Canlı önizleme:** Seçili pencere, Windows'un DWM küçük resim özelliğiyle ortada canlı gösterilir.
-- **Pencere kapatma:** Delete, orta tık ya da dilimin dışındaki ✕ düğmesiyle seçili pencere kapatılır ve çark açık kalır.
+- **Pencere kapatma:** Delete, orta tık ya da seçili dilimin kenarındaki ✕ düğmesiyle seçili pencere kapatılır ve çark açık kalır.
 - **Sayfalama:** 12'den fazla pencere varsa fare tekerleğiyle sayfa değiştirilir.
 - **Çoklu monitör ve yüksek DPI desteği:** Çark, imlecin bulunduğu monitörde açılır.
 - **Sistem tepsisi simgesi:** Çarkı açmak ya da uygulamadan çıkmak için.
