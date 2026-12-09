@@ -43,8 +43,8 @@ Kapatılmak istenen pencere "Değişiklikler kaydedilsin mi?" gibi bir soru sora
 Gerekenler: Windows 10/11 ve [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 ```powershell
-git clone https://github.com/ArdaYesil/PencereCarki.git
-cd PencereCarki
+git clone https://github.com/ArdaYesil/RadyalPencere.git
+cd RadyalPencere
 dotnet run -c Release
 ```
 
