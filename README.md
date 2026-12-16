@@ -40,6 +40,8 @@ Kapatılmak istenen pencere "Değişiklikler kaydedilsin mi?" gibi bir soru sora
 
 ## Kurulum ve çalıştırma
 
+> ⚠️ Projeyi çalıştırmak için önce izin alman gerekir, bkz. [Lisans](#lisans).
+
 Gerekenler: Windows 10/11 ve [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 ```powershell
@@ -79,3 +81,17 @@ Not: Hile koruması (anti-cheat) olan bazı oyunlar klavye kancalarını engelle
 ## Teknolojiler
 
 C# · .NET 10 · WPF · Windows API (user32, dwmapi, shell32)
+
+## Lisans
+
+**Telif Hakkı © 2026 ArdaYesil. Tüm hakları saklıdır.**
+
+Bu proje açık kaynak **değildir**. Kodu GitHub'da görüntüleyebilir ve öğrenmek için inceleyebilirsin. Ama projeyi ya da herhangi bir parçasını **kullanmak, çalıştırmak, kopyalamak, değiştirmek, başka bir projeye eklemek veya dağıtmak için önceden yazılı izin almalısın.**
+
+İzin için:
+- GitHub: [@ArdaYesil](https://github.com/ArdaYesil)
+- E-posta: yesilarda83@gmail.com
+
+Ayrıntılar için [LICENSE](LICENSE) dosyasına bak.
+
+> **English:** Copyright © 2026 ArdaYesil. All rights reserved. This project is **not** open source. You may view the code on GitHub for learning, but any use, copying, modification or distribution requires prior written permission. Contact via GitHub ([@ArdaYesil](https://github.com/ArdaYesil)) or email (yesilarda83@gmail.com). See [LICENSE](LICENSE).

@@ -10,6 +10,8 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AssemblyName>PencereCarki</AssemblyName>
     <Product>Pencere Çarkı</Product>
+    <Authors>ArdaYesil</Authors>
+    <Copyright>Telif Hakkı © 2026 ArdaYesil. Tüm hakları saklıdır.</Copyright>
     <NoWarn>$(NoWarn);WFO0003</NoWarn>
   </PropertyGroup>
 
