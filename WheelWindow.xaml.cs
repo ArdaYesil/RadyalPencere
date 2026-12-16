@@ -71,6 +71,58 @@ public partial class WheelWindow : Window
 
     public bool IsOpen => _isOpen;
 
+    private bool _warming;
+
+    /// <summary>
+    /// Uygulama açılırken bir kez çalışır: pencereyi ekran dışında gösterip gizleyerek WPF'in
+    /// ilk çizim hazırlığını, çizim kodunu ve simge önbelleğini önceden ısıtır.
+    /// Böylece ilk Alt+Tab, sonrakiler kadar hızlı açılır.
+    /// </summary>
+    public void Warmup()
+    {
+        if (_isOpen || _warming) return;
+        _warming = true;
+        try
+        {
+            Native.GetCursorPos(out var cur);
+            var mon = Native.MonitorAt(cur);
+            Backdrop.Source = Capture(mon);
+            _all = WindowLister.List(_hwnd);
+            _page = 0;
+            _sel = -1;
+            BuildPage();
+            UpdateHint();
+
+            ShowActivated = false;
+            Native.SetWindowPos(_hwnd, Native.HWND_TOPMOST, -32000, -32000, mon.Width, mon.Height, Native.SWP_NOACTIVATE);
+            Show();
+            Native.SetWindowPos(_hwnd, Native.HWND_TOPMOST, -32000, -32000, mon.Width, mon.Height, Native.SWP_NOACTIVATE);
+            UpdateLayout();
+            if (_slices.Count > 0) Select(0);
+        }
+        catch
+        {
+            EndWarmup();
+            return;
+        }
+        // İlk kare çizildikten sonra gizle.
+        Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, new Action(EndWarmup));
+    }
+
+    private void EndWarmup()
+    {
+        if (!_warming) return;
+        _warming = false;
+        ClearThumb();
+        Hide();
+        ShowActivated = true;
+        Backdrop.Source = null;
+        Wheel.Children.Clear();
+        _slices.Clear();
+        _all.Clear();
+        _sel = -1;
+    }
+
     private bool _preparing;
     private IntPtr _restoreOnCancel;
 
@@ -119,6 +171,7 @@ public partial class WheelWindow : Window
     public void Open(bool holdMode, List<WinInfo>? prebuilt = null, IntPtr restoreOnCancel = default)
     {
         if (_isOpen) return;
+        EndWarmup(); // ısınma bitmeden Alt+Tab'e basıldıysa
         _restoreOnCancel = restoreOnCancel;
 
         Native.GetCursorPos(out var cur);
@@ -194,6 +247,10 @@ public partial class WheelWindow : Window
         _slices.Clear();
         _all.Clear();
         _closing = false;
+
+        // Açılışta oluşan görüntü ve çizim nesnelerini beklemeden geri ver (arka planda, akışı durdurmadan).
+        Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,
+            new Action(() => { if (!_isOpen) GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced, blocking: false); }));
     }
 
     // ───────────────────────── Girdi ─────────────────────────
@@ -624,18 +681,49 @@ public partial class WheelWindow : Window
         TextAlignment = TextAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, IsHitTestVisible = false
     };
 
+    /// <summary>Arka plan bulanık gösterildiği için ekran görüntüsü bu oranda küçültülerek alınır.</summary>
+    private const int BackdropScale = 4;
+
+    /// <summary>
+    /// Arka plan: ekranın ¼ çözünürlükte görüntüsü, bulanıklık bir kez uygulanmış hâlde.
+    /// Tam çözünürlük (8 MB) yerine ~0,5 MB; bulanıklık her karede yeniden hesaplanmaz.
+    /// </summary>
     private static BitmapSource Capture(Native.RECT r)
     {
-        using var bmp = new SD.Bitmap(r.Width, r.Height, SD.Imaging.PixelFormat.Format32bppRgb);
-        using (var g = SD.Graphics.FromImage(bmp))
-            g.CopyFromScreen(r.Left, r.Top, 0, 0, new SD.Size(r.Width, r.Height));
-        var hb = bmp.GetHbitmap();
+        int w = Math.Max(1, r.Width / BackdropScale), h = Math.Max(1, r.Height / BackdropScale);
+        IntPtr screen = Native.GetDC(IntPtr.Zero);
+        IntPtr mem = Native.CreateCompatibleDC(screen);
+        IntPtr bmp = Native.CreateCompatibleBitmap(screen, w, h);
+        IntPtr old = Native.SelectObject(mem, bmp);
         try
         {
-            var src = Imaging.CreateBitmapSourceFromHBitmap(hb, IntPtr.Zero, Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions());
-            src.Freeze();
-            return src;
+            Native.SetStretchBltMode(mem, Native.STRETCH_HALFTONE);
+            Native.SetBrushOrgEx(mem, 0, 0, IntPtr.Zero);
+            Native.StretchBlt(mem, 0, 0, w, h, screen, r.Left, r.Top, r.Width, r.Height, Native.SRCCOPY);
+            Native.SelectObject(mem, old);
+            var src = Imaging.CreateBitmapSourceFromHBitmap(bmp, IntPtr.Zero, Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions());
+            // Ekran bitmap'inin saydamlık kanalı 0 gelir; opak biçime çevrilmezse görüntü simsiyah görünür.
+            var opaque = new FormatConvertedBitmap(src, PixelFormats.Bgr32, null, 0);
+            return Blur(opaque, w, h);
         }
-        finally { Native.DeleteObject(hb); }
+        finally
+        {
+            Native.DeleteObject(bmp);
+            Native.DeleteDC(mem);
+            Native.ReleaseDC(IntPtr.Zero, screen);
+        }
+    }
+
+    private static BitmapSource Blur(BitmapSource src, int w, int h)
+    {
+        // Görüntü kenarlardan biraz taşırılarak çizilir; böylece bulanıklık kenarları karartmaz.
+        const double radius = 12, pad = 14;
+        var dv = new DrawingVisual { Effect = new BlurEffect { Radius = radius, KernelType = KernelType.Gaussian } };
+        using (var dc = dv.RenderOpen())
+            dc.DrawImage(src, new Rect(-pad, -pad, w + 2 * pad, h + 2 * pad));
+        var rtb = new RenderTargetBitmap(w, h, 96, 96, PixelFormats.Pbgra32);
+        rtb.Render(dv);
+        rtb.Freeze();
+        return rtb;
     }
 }

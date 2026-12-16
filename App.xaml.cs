@@ -55,6 +55,9 @@ public partial class App : Application
         _hook.IsWheelOpen = () => _wheel?.IsOpen == true;
 
         CreateTray();
+
+        // İlk Alt+Tab'in de hızlı açılması için çarkı boşta iken önceden hazırla.
+        Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() => _wheel?.Warmup()));
     }
 
     private void CreateTray()

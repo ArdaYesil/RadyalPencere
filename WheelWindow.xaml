@@ -5,12 +5,8 @@
         WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True"
         Background="Black" FontFamily="Segoe UI" UseLayoutRounding="True">
     <Grid ClipToBounds="True">
-        <!-- Açılış anındaki ekran görüntüsü, bulanıklaştırılmış -->
-        <Image x:Name="Backdrop" Stretch="Fill" Margin="-60">
-            <Image.Effect>
-                <BlurEffect Radius="30" KernelType="Gaussian" RenderingBias="Performance"/>
-            </Image.Effect>
-        </Image>
+        <!-- Açılış anındaki ekran görüntüsü: ¼ çözünürlükte alınıp kodda bir kez bulanıklaştırılır -->
+        <Image x:Name="Backdrop" Stretch="Fill" RenderOptions.BitmapScalingMode="Linear"/>
 
         <Grid x:Name="Layer" Opacity="0">
             <Rectangle Fill="#B8060910"/>
