@@ -8,6 +8,7 @@
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>simge.ico</ApplicationIcon>
     <AssemblyName>PencereCarki</AssemblyName>
     <Product>Pencere Çarkı</Product>
     <Authors>ArdaYesil</Authors>
