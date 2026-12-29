@@ -38,9 +38,18 @@ Tepsi simgesine çift tıklarsan çark **tıklama modunda** açılır. Bu modda 
 
 Kapatılmak istenen pencere "Değişiklikler kaydedilsin mi?" gibi bir soru sorarsa çark kapanır ve o pencere öne getirilir. Pencereler zorla kapatılmaz, yani kaydedilmemiş iş kaybolmaz.
 
-## Kurulum ve çalıştırma
+## Kurulum
 
-> ⚠️ Projeyi çalıştırmak için önce izin alman gerekir, bkz. [Lisans](#lisans).
+> ⚠️ Uygulamayı kurmak ve çalıştırmak için önce izin alman gerekir, bkz. [Lisans](#lisans).
+
+**[⬇ PencereCarki-Kurulum.exe dosyasını indir](https://github.com/ArdaYesil/RadyalPencere/releases/latest/download/PencereCarki-Kurulum.exe)** (yaklaşık 65 MB, 64 bit Windows 10/11)
+
+1. İndirdiğin dosyaya çift tıkla, lisansı onaylayıp **Kur**'a bas.
+2. Masaüstüne gelen **Pencere Çarkı** simgesine çift tıklayarak uygulamayı aç.
+
+Ayrıca .NET kurman ya da yönetici izni vermen gerekmez. Dosya dijital olarak imzalı olmadığı için Windows "bilinmeyen yayımcı" uyarısı gösterebilir. Kaldırmak için Windows Ayarlar → Uygulamalar → **Pencere Çarkı** → Kaldır yolunu kullan.
+
+## Kaynak koddan derleme
 
 Gerekenler: Windows 10/11 ve [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
@@ -57,6 +66,12 @@ dotnet build -c Release
 ```
 
 Çalıştırılabilir dosya `bin\Release\net10.0-windows\PencereCarki.exe` konumunda oluşur.
+
+Kurulum dosyasını üretmek için (`Kurulum\cikti` klasörüne yazılır):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File Kurulum\derle.ps1
+```
 
 ## Nasıl çalışır?
 

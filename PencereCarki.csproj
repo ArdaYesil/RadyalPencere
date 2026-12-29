@@ -10,10 +10,15 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>simge.ico</ApplicationIcon>
     <AssemblyName>PencereCarki</AssemblyName>
+    <Version>1.0.0</Version>
     <Product>Pencere Çarkı</Product>
     <Authors>ArdaYesil</Authors>
     <Copyright>Telif Hakkı © 2026 ArdaYesil. Tüm hakları saklıdır.</Copyright>
     <NoWarn>$(NoWarn);WFO0003</NoWarn>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Kurulum\**" />
+  </ItemGroup>
 
 </Project>
