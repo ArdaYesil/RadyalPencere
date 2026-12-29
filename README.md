@@ -1,10 +1,10 @@
-# Pencere Çarkı
+# RadyalPencere
 
 Windows'un klasik Alt+Tab ekranının yerine, açık pencereleri ekranın ortasında **radyal bir çark** olarak gösteren küçük bir masaüstü uygulaması.
 
 Alt+Tab'e bastığında arka plan bulanıklaşır, açık pencereler simgeleriyle bir halka üzerinde dizilir. Fareyi istediğin pencerenin yönüne çevirip Alt'ı bırakınca o pencereye geçersin. Ortadaki göbekte seçili pencerenin **canlı önizlemesi** görünür.
 
-![Pencere Çarkı ekran görüntüsü](docs/ekran-goruntusu.png)
+![RadyalPencere ekran görüntüsü](docs/ekran-goruntusu.png)
 
 > Uygulama yalnızca **açıkken** çalışır. Sistem tepsisinden kapattığın anda Windows'un normal Alt+Tab'i geri gelir.
 
@@ -22,7 +22,7 @@ Alt+Tab'e bastığında arka plan bulanıklaşır, açık pencereler simgeleriyl
 
 ## Kullanım
 
-![Pencere Çarkı kullanımda: Alt+Tab ile açılır, fareyle seçilir, Alt bırakılınca geçilir](docs/demo.gif)
+![RadyalPencere kullanımda: Alt+Tab ile açılır, fareyle seçilir, Alt bırakılınca geçilir](docs/demo.gif)
 
 | İşlem | Nasıl |
 |---|---|
@@ -82,6 +82,7 @@ powershell -ExecutionPolicy Bypass -File Kurulum\derle.ps1
 | `WheelWindow.xaml(.cs)` | Tam ekran çark. Açılış anında ekranın görüntüsünü alıp bulanıklaştırır, dilimleri `PathGeometry` ile çizer, seçimi farenin açısından hesaplar. Önizleme `DwmRegisterThumbnail` ile yapılır. |
 | `Native.cs` | Windows API çağrıları. Ayrıca Windows'un "öne getirme kilidi"ni aşarak seçilen pencereyi güvenilir biçimde öne getiren `ForceForeground` yardımcısı. |
 | `App.xaml.cs` | Tek kopya kontrolü, kancanın kurulması ve sistem tepsisi simgesi. |
+| `Kurulum/` | Kurulum ve kaldırma programının kaynağı (`Kurulum.cs`) ile kurulum dosyasını üreten betik (`derle.ps1`). |
 
 ## Tam ekran uygulamalar ve oyunlar
 
